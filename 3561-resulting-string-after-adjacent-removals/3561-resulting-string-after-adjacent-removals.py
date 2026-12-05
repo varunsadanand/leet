@@ -1,9 +1,11 @@
-class Solution:
-    def resultingString(self, s: str) -> str:
-        ans=[]
-        for i in s:
-            if ans and (abs(ord(ans[-1])-(ord(i)))==1 or abs(ord(ans[-1])-(ord(i)))==25):
-                ans.pop()
-            else:
-                ans.append(i)
-        return ''.join(ans)
+class Solution(object):
+    def resultingString(self, s):
+        stack = []
+        for c in s:
+            if stack:
+                diff = abs(ord(stack[-1]) - ord(c))
+                if diff == 1 or diff == 25:
+                    stack.pop()
+                    continue
+            stack.append(c)
+        return "".join(stack)
